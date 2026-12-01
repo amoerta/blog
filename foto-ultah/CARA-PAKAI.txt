@@ -1,0 +1,50 @@
+================================================================
+  LAN DROP HUB (smb-hub.exe) — PANDUAN DEPLOY KE PC SERVER
+================================================================
+
+1. PINDAHKAN FOLDER INI KE PC SERVER
+   Copy seluruh isi folder ini (smb-hub.exe & file .bat) ke PC Server,
+   misalnya ke: C:\LAN-Drop-Hub\
+
+2. BUKA WINDOWS FIREWALL (CUKUP 1X DI PC SERVER)
+   Klik kanan "allow-firewall.bat" -> pilih "Run as administrator".
+   Aturan firewall dibuat berdasarkan file program smb-hub.exe,
+   sehingga jika nanti Anda mengganti port lewat Web Admin,
+   tidak perlu setting Firewall ulang!
+
+3. JALANKAN SERVER
+   Klik dua kali "smb-hub.exe".
+   - Folder "data\" akan otomatis dibuat bersih di sebelah smb-hub.exe.
+   - Layar console akan langsung menampilkan alamat LAN PC Server,
+     contoh: http://192.168.10.2:9797
+   - (Opsional) Klik kanan "install-startup.bat" -> "Run as administrator"
+     agar server otomatis hidup setiap PC Server menyala setelah mati lampu.
+
+4. SETUP MASTER PASSWORD SUPERADMIN (PERTAMA KALI)
+   Di PC Server, buka browser ke: http://localhost:9797
+   Klik "Login / Setup Superadmin" lalu buat Master Password Anda.
+   Setelah aktif, Anda juga bisa login Superadmin dari PC lain saat darurat!
+
+5. PENDAFTARAN PC CLIENT (NOL INSTALL DI CLIENT!)
+   Dari tiap PC Client, buka browser ke alamat LAN PC Server
+   (misal http://192.168.10.2:9797):
+   - Ketik Nama PC masing-masing.
+   - IP Address & MAC Address otomatis terdeteksi oleh PC Server.
+   - Klik "Daftarkan PC & Masuk" -> Selesai!
+
+6. GANTI PORT & PINDAH LOCAL DISK PENYIMPANAN (1-KLIK DI WEB ADMIN)
+   - Ganti Port: Panel Superadmin -> Tab "Server & Ganti Port" -> pilih port
+     preset (9797 / 8787 / 8080 / 80) -> klik "Terapkan Port".
+   - Pindah Penyimpanan ke Disk Lain (misal D: atau E:):
+     Panel Superadmin -> Tab "Penyimpanan & Cleanup" -> klik kartu Local Disk
+     tujuan (misal D:) -> klik "Simpan & Pindahkan Penyimpanan".
+     Semua kiriman file, data PC/chat, maupun media masa depan otomatis
+     pindah ke disk tersebut tanpa perlu mematikan server!
+
+7. OPSIONAL: DOMAIN LOKAL DI MIKROTIK
+   Di WinBox MikroTik: IP -> DNS -> Static -> Add (+):
+     Name    : share.lokal
+     Address : <IP_PC_SERVER>
+   Jika port server diubah ke 80 (jika tidak bentrok IIS/XAMPP),
+   semua client cukup mengetik: http://share.lokal
+================================================================
